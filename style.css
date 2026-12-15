@@ -92,24 +92,23 @@ video { display: block; width: 100%; background: var(--placeholder); }
   /* Phones: name + tagline in a small bar pinned to the top, with a Menu
      button; About under the tagline, then the pages, content, and
      Email/Instagram/copyright at the bottom */
-  :root { --col: 180px; --edge: max(var(--pad), calc((100vw - var(--col)) / 2)); }
   body { display: flex; flex-direction: column; min-height: 100vh; }
   .sidebar, .sidebar nav ul:last-child { display: contents; }
-  /* One left edge for all sidebar text: a column as wide as the longest page name, centred on screen */
-  .sidebar header, .sidebar nav ul:first-child, .sidebar nav li, .sidebar footer { text-align: left; }
-  .sidebar nav ul:first-child, .sidebar nav ul:last-child li, .sidebar footer { align-self: center; width: var(--col); box-sizing: content-box; }
-  .sidebar header { order: 1; position: sticky; top: 0; z-index: 10; margin: 0; padding: var(--pad) var(--edge); background: var(--bg); box-shadow: 0 1px 0 rgba(128, 128, 128, .25); }
+  /* Name and tagline centred; page links, menu list and bottom links flush left with the content */
+  .sidebar header { text-align: center; }
+  .sidebar nav ul:first-child, .sidebar nav ul:last-child li, .sidebar footer, .menu ul { text-align: left; padding-left: var(--pad); padding-right: var(--pad); }
+  .sidebar header { order: 1; position: sticky; top: 0; z-index: 10; margin: 0; padding: var(--pad); background: var(--bg); box-shadow: 0 1px 0 rgba(128, 128, 128, .25); }
   .sidebar nav ul:last-child li:first-child { order: 2; padding-top: var(--pad); margin-bottom: 1.27em; }
   .sidebar nav ul:first-child { order: 3; margin: 0 0 1.27em; }
   main { order: 4; flex: 1; margin-left: 0; padding: 0 var(--pad) var(--pad); }
   .sidebar nav ul:last-child li:nth-child(2) { order: 5; padding-top: 1.27em; }
   .sidebar nav ul:last-child li:nth-child(3) { order: 6; }
-  .sidebar footer { order: 7; padding: 1.27em 0 var(--pad); }
+  .sidebar footer { order: 7; padding-top: 1.27em; padding-bottom: var(--pad); }
   .menu { display: block; }
   .menu summary { position: absolute; right: var(--pad); top: 50%; transform: translateY(-50%); list-style: none; cursor: pointer; }
   .menu summary::-webkit-details-marker { display: none; }
   .menu[open] summary { font-weight: bold; }
-  .menu ul { position: absolute; left: 0; right: 0; top: 100%; padding: var(--pad) var(--edge) 1.27em; background: var(--bg); box-shadow: 0 1px 0 rgba(128, 128, 128, .25); }
+  .menu ul { position: absolute; left: 0; right: 0; top: 100%; padding-top: var(--pad); padding-bottom: 1.27em; background: var(--bg); box-shadow: 0 1px 0 rgba(128, 128, 128, .25); }
   .grid { grid-template-columns: 1fr; }
   .grid.clips { grid-template-columns: 1fr 1fr; }
   .project.vertical { flex-direction: column; }
