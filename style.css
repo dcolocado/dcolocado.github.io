@@ -30,7 +30,8 @@ ul { list-style: none; }
 }
 .sidebar header, .sidebar nav ul { margin-bottom: 1.27em; }
 .sidebar footer { margin-top: auto; font-size: 12px; }
-.site-title { display: block; font-size: 18px; }
+.site-title { display: inline-block; font-size: 18px; transform-origin: left center; transition: transform .2s ease; }
+.site-title:hover { transform: scale(1.15); }
 
 /* Right side */
 main {
