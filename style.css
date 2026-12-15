@@ -52,6 +52,7 @@ video { display: block; width: 100%; background: #eee; }
 
 /* Project pages */
 .project h1 { font-size: inherit; font-weight: normal; }
+.project h1 + .film { margin-top: 1.27em; }
 .project .meta { opacity: .5; margin-bottom: 1.27em; }
 .project .meta.second { margin-top: 3.81em; }
 .project .film { width: auto; height: auto; max-width: 100%; max-height: calc(100vh - 80px); object-fit: contain; object-position: left top; background: none; }
