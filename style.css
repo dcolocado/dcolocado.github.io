@@ -33,7 +33,7 @@ ul { list-style: none; }
 .sidebar header { margin-bottom: 4em; }
 .sidebar nav ul:last-child { margin-top: auto; padding-top: 4em; margin-bottom: 1.27em; }
 .sidebar footer { font-size: 12px; }
-.site-title { display: inline-block; font-size: 18px; transform-origin: left center; transition: transform .2s ease; }
+.site-title { display: inline-block; font-size: 18px; font-weight: bold; transform-origin: left center; transition: transform .2s ease; }
 .site-title:hover { transform: scale(1.15); }
 
 /* Right side */
