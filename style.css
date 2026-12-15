@@ -88,10 +88,19 @@ video { display: block; width: 100%; background: var(--placeholder); }
 
 /* Phones: sidebar on top, one column */
 @media (max-width: 800px) {
-  .sidebar { position: static; width: auto; }
-  .sidebar header, .sidebar nav ul { margin-bottom: 1.27em; }
-  .sidebar nav ul:last-child { margin-top: 0; padding-top: 0; }
-  main { margin-left: 0; padding: 0 var(--pad) var(--pad); }
+  /* Phones: name and pages centred on top (About joins the pages),
+     content in the middle, Email/Instagram/copyright at the bottom */
+  body { display: flex; flex-direction: column; min-height: 100vh; }
+  .sidebar, .sidebar nav ul:last-child { display: contents; }
+  .sidebar header, .sidebar nav li, .sidebar footer { text-align: center; }
+  .sidebar header { order: 1; padding: var(--pad) var(--pad) 0; margin-bottom: 1.27em; }
+  .sidebar nav ul:first-child { order: 2; margin: 0; }
+  .sidebar nav ul:last-child li:first-child { order: 3; margin-bottom: 1.27em; }
+  main { order: 4; flex: 1; margin-left: 0; padding: 0 var(--pad) var(--pad); }
+  .sidebar nav ul:last-child li:nth-child(2) { order: 5; padding-top: 1.27em; }
+  .sidebar nav ul:last-child li:nth-child(3) { order: 6; }
+  .sidebar footer { order: 7; padding: 1.27em var(--pad) var(--pad); }
+  .site-title { transform-origin: center; }
   .grid { grid-template-columns: 1fr; }
   .grid.clips { grid-template-columns: 1fr 1fr; }
   .project.vertical { flex-direction: column; }
