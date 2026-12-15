@@ -28,10 +28,9 @@ ul { list-style: none; }
   flex-direction: column;
   overflow-y: auto;
 }
-/* Name pinned top, project links centred, About/Email/Instagram + footer pinned bottom */
-.sidebar nav { display: contents; }
-.sidebar header, .sidebar nav ul:last-child { flex: 1 1 0; }
-.sidebar nav ul:last-child { display: flex; flex-direction: column; justify-content: flex-end; margin-bottom: 1.27em; }
+/* Name at top, then project links, then About/Email/Instagram and footer, evenly spaced */
+.sidebar header, .sidebar nav ul { margin-bottom: 4em; }
+.sidebar nav ul:last-child { margin-bottom: 1.27em; }
 .sidebar footer { font-size: 12px; }
 .site-title { display: inline-block; font-size: 18px; transform-origin: left center; transition: transform .2s ease; }
 .site-title:hover { transform: scale(1.15); }
@@ -76,7 +75,6 @@ video { display: block; width: 100%; background: #eee; }
 /* Phones: sidebar on top, one column */
 @media (max-width: 800px) {
   .sidebar { position: static; width: auto; }
-  .sidebar header, .sidebar nav ul:last-child { flex: none; }
   .sidebar header, .sidebar nav ul { margin-bottom: 1.27em; }
   main { margin-left: 0; padding: 0 var(--pad) var(--pad); }
   .grid { grid-template-columns: 1fr; }
