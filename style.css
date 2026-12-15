@@ -28,8 +28,11 @@ ul { list-style: none; }
   flex-direction: column;
   overflow-y: auto;
 }
-.sidebar header, .sidebar nav ul { margin-bottom: 1.27em; }
-.sidebar footer { margin-top: auto; font-size: 12px; }
+.sidebar nav ul { margin-bottom: 1.27em; }
+.sidebar nav ul:last-child { margin-bottom: 0; }
+/* Name pinned top, footer pinned bottom, page links centred between */
+.sidebar header, .sidebar footer { flex: 1 1 0; }
+.sidebar footer { display: flex; align-items: flex-end; font-size: 12px; }
 .site-title { display: inline-block; font-size: 18px; transform-origin: left center; transition: transform .2s ease; }
 .site-title:hover { transform: scale(1.15); }
 
@@ -73,7 +76,9 @@ video { display: block; width: 100%; background: #eee; }
 /* Phones: sidebar on top, one column */
 @media (max-width: 800px) {
   .sidebar { position: static; width: auto; }
-  .sidebar footer { margin-top: 0; }
+  .sidebar header, .sidebar footer { flex: none; }
+  .sidebar header { margin-bottom: 1.27em; }
+  .sidebar nav { margin-bottom: 1.27em; }
   main { margin-left: 0; padding: 0 var(--pad) var(--pad); }
   .grid { grid-template-columns: 1fr; }
   .grid.clips { grid-template-columns: 1fr 1fr; }
